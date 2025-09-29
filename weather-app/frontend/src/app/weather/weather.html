@@ -1,0 +1,55 @@
+<div class="weather-container">
+  <h1>Previsão do Tempo</h1>
+  
+  <div class="search-section">
+    <div class="search-input-group">
+      <input 
+        type="text" 
+        [(ngModel)]="city" 
+        placeholder="Digite o nome da cidade..." 
+        class="city-input"
+        (keyup.enter)="searchWeather()"
+        [disabled]="loading">
+      <button 
+        (click)="searchWeather()" 
+        class="search-button"
+        [disabled]="loading">
+        {{ loading ? 'Buscando...' : 'Buscar' }}
+      </button>
+    </div>
+  </div>
+
+  <div *ngIf="error" class="error-message">
+    {{ error }}
+  </div>
+
+  <div *ngIf="loading" class="loading">
+    <div class="spinner"></div>
+    <p>Carregando previsão do tempo...</p>
+  </div>
+
+  <div *ngIf="weatherData && !loading" class="weather-results">
+    <h2>{{ weatherData.city }}</h2>
+    
+    <div class="forecast-grid">
+      <div *ngFor="let day of weatherData.forecast" class="weather-card">
+        <div class="weather-icon">
+          {{ getWeatherIcon(day.icon) }}
+        </div>
+        <div class="weather-date">
+          {{ formatDate(day.date) }}
+        </div>
+        <div class="weather-temps">
+          <span class="temp-max">{{ day.tempMax }}°C</span>
+          <span class="temp-min">{{ day.tempMin }}°C</span>
+        </div>
+        <div class="weather-conditions">
+          {{ day.conditions }}
+        </div>
+        <div class="weather-description" *ngIf="day.description">
+          {{ day.description }}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
